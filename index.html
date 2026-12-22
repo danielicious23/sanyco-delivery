@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanyco Grand Industries | Delivery Monitoring System</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#142b45;background:#eef3fb;font-size:15px;--blue:#165fa3;--navy:#153e72;--line:#d6dfe9;--muted:#626c78;--green:#177a37;--red:#c5282d}
+*{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select,textarea{font:inherit}a{color:var(--blue)}header.page-head{background:var(--navy);color:white;padding:21px max(18px,4vw)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(22px,3vw,32px);margin-bottom:8px}header p{margin:0;color:#d9e7f8}.wrap{max-width:1440px;margin:auto;padding:22px 24px}.nav{display:flex;gap:15px;flex-wrap:wrap;margin-bottom:22px;font-weight:600}.nav a{text-decoration:none}.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:19px;margin-bottom:16px;min-width:0}.panel h2{font-size:20px;margin-bottom:8px}.subtitle,.muted,small{color:var(--muted)}.filters,.fields{display:flex;gap:14px;align-items:end;flex-wrap:wrap}.fields>*{flex:1 1 150px}label{display:grid;gap:6px;font-weight:600;margin:8px 0}label small{font-weight:400}input,select,textarea{background:#fff;border:1px solid #bdcbd9;border-radius:6px;padding:10px;color:#142b45;min-width:0;width:100%}select{min-height:39px}input[type=checkbox]{width:auto;accent-color:var(--blue)}input:disabled{background:#edf1f5}button,.button{padding:10px 14px;border:1px solid #b9cbda;border-radius:6px;background:#fff;color:#15497b;cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}button:disabled{opacity:.55;cursor:wait}.primary{background:var(--blue);border-color:var(--blue);color:white}button:hover,.button:hover{filter:brightness(.97)}.status{min-height:22px;margin:12px 0;color:#17673c}.status.error{color:#b7282e}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}.metric{background:#fff;border:1px solid var(--line);border-radius:9px;padding:14px}.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{display:block;font-size:28px;margin-top:6px}.tablebox{max-height:67vh;overflow:auto;border:1px solid var(--line);border-radius:7px}table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;text-align:left}th,td{padding:10px 11px;border-bottom:1px solid #e3e9f0;white-space:nowrap}th{background:#e7f0fb;color:#163d64;position:sticky;top:0;z-index:2}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#f4f8fd}.num{text-align:right;font-variant-numeric:tabular-nums}.board td:first-child,.board th:first-child{position:sticky;left:0;background:#f5f8fd;z-index:1;border-right:1px solid var(--line)}.board th:first-child{z-index:3;background:#e7f0fb}.board td.day{padding:4px;text-align:center}.day button{border:0;background:#f0f4f8;color:#203e55;min-width:45px;padding:7px;min-height:34px;font-weight:600}.day button.complete{background:#d0f0d7;color:#17662c}.day button.pending{background:#f9d9db;color:#a32024}.day button.waiting{background:#ffedb9;color:#82580d}.day button.off{background:#e1e6ed;color:#6e7781}.offhead{background:#dce2e9;color:#6a7380}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:#566576;margin:12px 0}.legend b{border-radius:4px;padding:4px 7px}.weekday-list{display:flex;flex-wrap:wrap;gap:10px}.weekday-list label{display:flex;align-items:center;padding:9px;background:#eaf1fa;border-radius:6px;font-weight:400}.inline-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}dialog{border:1px solid #becbd9;border-radius:12px;max-width:min(520px,94vw);width:100%;padding:23px;background:white;color:#182d41}dialog::backdrop{background:#071c35a0}.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}.note{font-size:13px;color:var(--muted);line-height:1.5}.empty{padding:30px;text-align:center;color:#627385}.pilot{font-size:12px;background:#fef1c5;color:#6d5010;padding:8px 12px;border-radius:5px;margin-bottom:15px;line-height:1.5}.manual p,.manual li{line-height:1.65}.manual li{margin-bottom:8px}.manual h2{margin:0 0 10px}.manual code{background:#eef3fb;padding:2px 5px;border-radius:4px}.footer{color:#626c78;text-align:center;padding:12px;font-size:13px}
+@media(max-width:620px){.wrap{padding:15px 12px}.panel{padding:14px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric strong{font-size:22px}.filters>*{flex:1 1 130px}.nav{gap:12px;font-size:13px}}
+
+
+.home-shell{max-width:980px;margin:auto;padding:13px 12px 4px}.home-brand{text-align:center;color:#163e69;margin-bottom:15px}.home-brand svg{width:31px;height:31px;color:#195c9b}.home-brand h1{font-size:clamp(20px,3.1vw,26px);margin:7px 0 8px}.home-brand p{font-size:16px;color:#63676d;margin:0}.home-menu{display:grid;gap:12px}.menu-card{display:flex;align-items:center;gap:12px;min-height:78px;padding:12px 14px;color:#171717;text-decoration:none;background:#fff;border:1px solid #dce0e3;border-radius:8px;transition:background .2s}.menu-card:hover{background:#f9fbff;border-color:#a0b9d4}.menu-icon{width:52px;height:52px;flex:none;background:#e4effb;display:grid;place-items:center;border-radius:8px;color:#195c9b}.menu-icon svg{height:25px;width:25px}.menu-text{flex:1;min-width:0}.menu-text strong{font-size:16px;display:block;margin-bottom:7px}.menu-text span{font-size:14px;color:#666}.chevron{color:#17609b;font-size:25px;font-weight:400}.home-foot{font-size:13px;color:#62666e;text-align:center;padding:14px 0}.home-brand .pilot-mark{display:block;font-size:11px;color:#747c83;margin-top:5px}
+@media(min-width:1050px) and (min-height:760px){.home-shell{padding-top:30px}.menu-card{min-height:88px}.home-menu{gap:14px}}
+
+
+.server-line{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:7px;font-size:12px}
+.settings{font-size:12px;padding:5px 8px;color:#195c9b;background:#f7fbff}
+.menu-card:focus-visible,.settings:focus-visible{outline:2px solid #165fa3;outline-offset:3px}
+#settingsDialog{max-width:480px}#settingsDialog p{line-height:1.45}#serverError{min-height:0;color:#b7282e;font-size:13px}
+</style>
+</head>
+<body>
+
+<main class="home-shell">
+<div class="home-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V4h12v14H3m12-10h4l3 4v6h-7"/><circle cx="7" cy="18" r="2" fill="#eef3fb"/><circle cx="18" cy="18" r="2" fill="#eef3fb"/></svg><h1>SANYCO GRAND INDUSTRIES</h1><p>Delivery Monitoring System</p></div>
+<div class="home-menu" id="menu"></div><noscript><p>Enable JavaScript to use the portal, or <a href="http://localhost:1880/sanyco-delivery">open the local Node-RED homepage</a>.</p></noscript>
+<div class="home-foot">Sanyco Grand Industries · Delivery Management Portal
+    <div class="server-line"><span id="serverLabel"></span><button type="button" id="settings" class="settings">Server settings</button></div>
+</div>
+</main>
+
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+<form id="serverForm">
+    <h2 id="settingsTitle">Node-RED server</h2>
+    <p class="note">Use the address of the computer running Node-RED. For this laptop use <strong>http://localhost:1880</strong>. For a phone or tablet on the same network, enter the laptop's Wi-Fi IP address and port 1880.</p>
+    <label>Server address<input id="serverAddress" type="url" placeholder="http://192.168.1.10:1880" required></label>
+    <p class="note">The six menu links will be updated together. This address is saved in this browser only.</p>
+    <p id="serverError" role="alert"></p>
+    <div class="actions"><button type="button" id="cancelSettings">Cancel</button><button class="primary" type="submit">Save server</button></div>
+</form>
+</dialog>
+
+<script>
+
+const DEFAULT_SERVER = 'http://localhost:1880';
+const STORAGE_KEY = 'sanyco-delivery-node-red-server';
+const $ = id => document.getElementById(id);
+function normalizeServer(value) {
+    const url = new URL(value.trim());
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password ||
+        url.search || url.hash || (url.pathname !== '/' && !/^\/sanyco-delivery\/?$/.test(url.pathname))) {
+        throw Error('Enter an HTTP or HTTPS server address, such as http://localhost:1880.');
+    }
+    return url.origin;
+}
+function readServer() {
+    try { return normalizeServer(localStorage.getItem(STORAGE_KEY) || DEFAULT_SERVER); }
+    catch { return DEFAULT_SERVER; }
+}
+let server = readServer();
+const links=[
+['live','Live Delivery Dashboard','Daily delivery & monthly achievement','<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>'],
+['board','Delivery Monitoring Board','Monthly delivery schedule and actual records','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 4h2m4 0h2"/>'],
+['forecast','Forecast Management','Forecast, working days and daily quantity','<path d="M4 3v17h17M8 15v2m4-6v6m4-12v12m4-7v7"/>'],
+['parts','Part & Kanban Registration','Manage parts and rack capacity','<path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M8 8v8m4-8v8m4-8v8"/>'],
+['records','Delivery Records','Delivery history and reports','<rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6m-6 4h6"/>'],
+['manual','User Manual','System operation and user guidelines','<path d="M12 7C9 4 6 4 3 5v14c4-1 7 0 9 2 2-2 5-3 9-2V5c-3-1-6-1-9 2v14"/>']
+];
+function render() {
+    // Each card navigates directly to the Node-RED page; no delivery data is fetched by GitHub Pages.
+    $('menu').replaceChildren();
+    for (const [route, title, desc, shape] of links) {
+        const card = document.createElement('a');
+        card.className = 'menu-card';
+        card.href = server + '/sanyco-delivery/' + route;
+        card.innerHTML = '<span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + shape + '</svg></span><span class="menu-text"><strong>' + title + '</strong><span>' + desc + '</span></span><span class="chevron" aria-hidden="true">›</span>';
+        $('menu').appendChild(card);
+    }
+    $('serverLabel').textContent = 'Node-RED: ' + server;
+}
+$('settings').addEventListener('click', () => {
+    $('serverAddress').value = server;
+    $('serverError').textContent = '';
+    $('settingsDialog').showModal();
+});
+$('cancelSettings').addEventListener('click', () => $('settingsDialog').close());
+$('serverForm').addEventListener('submit', event => {
+    event.preventDefault();
+    try {
+        server = normalizeServer($('serverAddress').value);
+        try { localStorage.setItem(STORAGE_KEY,server); } catch {}
+        render();
+        $('settingsDialog').close();
+    } catch {
+        $('serverError').textContent = 'Enter a valid server address, such as http://localhost:1880.';
+    }
+});
+render();
+
+</script>
+</body>
+</html>
